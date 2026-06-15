@@ -1,0 +1,50 @@
+module conv_engine(
+
+    input signed [7:0] win00,
+    input signed [7:0] win01,
+    input signed [7:0] win02,
+
+    input signed [7:0] win10,
+    input signed [7:0] win11,
+    input signed [7:0] win12,
+
+    input signed [7:0] win20,
+    input signed [7:0] win21,
+    input signed [7:0] win22,
+
+    input signed [7:0] w0,
+    input signed [7:0] w1,
+    input signed [7:0] w2,
+    input signed [7:0] w3,
+    input signed [7:0] w4,
+    input signed [7:0] w5,
+    input signed [7:0] w6,
+    input signed [7:0] w7,
+    input signed [7:0] w8,
+
+    output signed [15:0] conv_raw
+
+);
+wire signed [15:0] p0 = win00 * w0;
+wire signed [15:0] p1 = win01 * w1;
+wire signed [15:0] p2 = win02 * w2;
+
+wire signed [15:0] p3 = win10 * w3;
+wire signed [15:0] p4 = win11 * w4;
+wire signed [15:0] p5 = win12 * w5;
+
+wire signed [15:0] p6 = win20 * w6;
+wire signed [15:0] p7 = win21 * w7;
+wire signed [15:0] p8 = win22 * w8;
+wire signed [16:0] s0 = p0 + p1;
+wire signed [16:0] s1 = p2 + p3;
+wire signed [16:0] s2 = p4 + p5;
+wire signed [16:0] s3 = p6 + p7;
+
+wire signed [17:0] t0 = s0 + s1;
+wire signed [17:0] t1 = s2 + s3;
+
+wire signed [18:0] u0 = t0 + t1;
+assign conv_raw = u0 + p8;
+
+endmodule
